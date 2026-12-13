@@ -1,0 +1,40 @@
+﻿# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+secrets/
+credentials/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+target/
+coverage/
+*.tar.gz
+
+# Backups
+.backups/
+backups/
+backup/
+*.bak
+*.backup
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# TypeScript generated build information
+*.tsbuildinfo

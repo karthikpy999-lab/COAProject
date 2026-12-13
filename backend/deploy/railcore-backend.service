@@ -1,0 +1,27 @@
+﻿[Unit]
+Description=RAILCORE COA Backend (Spring Boot, academic simulation)
+# Requires local MySQL (default config uses localhost DB railcore_coa). Adjust if DB is remote.
+After=network-online.target mysql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# REQUIRED: create this Linux service account/group on Ubuntu before enabling the service.
+# Do NOT run as root. If you use a different account, update User/Group and directory ownership.
+User=railcore
+Group=railcore
+UMask=0027
+WorkingDirectory=/opt/railcore-coa/backend
+# Server-only env file (contains DB credentials). Create from backend/.env.example; chmod 640 root:railcore.
+EnvironmentFile=/etc/railcore-coa/backend.env
+# Stable deployed JAR name. Copy/rename the verified versioned artifact to this name (see deployment guide).
+ExecStart=/usr/bin/java -jar /opt/railcore-coa/backend/railcore-coa-backend.jar
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=10
+# Optional hardening (safe defaults for this app)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+﻿RAILCORE Phase F pre-implementation checkpoint
+Timestamp: 2026-12-09 23:37:09 +05:30
+Backup folders:
+- backend/.backups/phase-f-pre-20261209_233709 (src, pom.xml, database, docs)
+- client-frontend/.backups/phase-f-pre-20261209_233709 (src, package.json, index.html, vite.config.ts, tsconfig.json)
+
+Working tree note:
+- No git repository detected in workspace.
+- This checkpoint was created before any Phase F code/schema changes.
+- Existing unrelated workspace files were not modified by this checkpoint.
